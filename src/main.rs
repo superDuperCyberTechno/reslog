@@ -17,6 +17,8 @@ fn main() {
 
     if args.len() > 1 {
         let cmd = &args[1];
+
+        //passing init as the first argument will create (and truncate) the CSV log file, including a header
         if cmd == "init" {
             let csv_header = String::from("timestamp,memory_used_percent,cpu_used_percent");
             let mut reslog_file = File::create(&reslog_file_path).expect("Cannot create ~/reslog.csv");
